@@ -1,0 +1,652 @@
+{% doc %}
+  @prompt
+    arabic countdown timer with fields day - hour - min - sec 
+    with options to modify lables styles and hide any field
+    and add ability to add csutom text message  and have option to set its psotion to be top ,bottom ,right,left from countdwon timer element
+    make it beautfull ,highperformance,with optonts to controle paddings,margins,colors,borders ....etc
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-countdown-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: {{ block.settings.message_position }};
+    align-items: center;
+    justify-content: center;
+    gap: {{ block.settings.message_spacing }}px;
+    padding: {{ block.settings.container_padding }}px;
+    margin: {{ block.settings.container_margin }}px;
+    background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+  }
+
+  .ai-countdown-message-{{ ai_gen_id }} {
+    color: {{ block.settings.message_color }};
+    font-size: {{ block.settings.message_font_size }}px;
+    font-weight: {{ block.settings.message_font_weight }};
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .ai-countdown-timer-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.units_gap }}px;
+    direction: rtl;
+    align-items: center;
+  }
+
+  .ai-countdown-unit-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: {{ block.settings.label_spacing }}px;
+    padding: {{ block.settings.unit_padding }}px;
+    background-color: {{ block.settings.unit_background }};
+    border-radius: {{ block.settings.unit_border_radius }}px;
+    border: {{ block.settings.unit_border_width }}px solid {{ block.settings.unit_border_color }};
+    min-width: {{ block.settings.unit_min_width }}px;
+  }
+
+  .ai-countdown-value-{{ ai_gen_id }} {
+    color: {{ block.settings.number_color }};
+    font-size: {{ block.settings.number_font_size }}px;
+    font-weight: {{ block.settings.number_font_weight }};
+    line-height: 1;
+    font-family: {{ block.settings.number_font.family }}, {{ block.settings.number_font.fallback_families }};
+    font-weight: {{ block.settings.number_font.weight }};
+    font-style: {{ block.settings.number_font.style }};
+  }
+
+  .ai-countdown-label-{{ ai_gen_id }} {
+    color: {{ block.settings.label_color }};
+    font-size: {{ block.settings.label_font_size }}px;
+    font-weight: {{ block.settings.label_font_weight }};
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .ai-countdown-separator-{{ ai_gen_id }} {
+    color: {{ block.settings.separator_color }};
+    font-size: {{ block.settings.separator_font_size }}px;
+    font-weight: {{ block.settings.separator_font_weight }};
+    line-height: 1;
+    padding: 0 {{ block.settings.separator_padding }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-countdown-wrapper-{{ ai_gen_id }} {
+      flex-direction: column;
+      gap: {{ block.settings.message_spacing | times: 0.8 }}px;
+      padding: {{ block.settings.container_padding | times: 0.8 }}px;
+    }
+
+    .ai-countdown-timer-{{ ai_gen_id }} {
+      gap: {{ block.settings.units_gap | times: 0.7 }}px;
+    }
+
+    .ai-countdown-unit-{{ ai_gen_id }} {
+      padding: {{ block.settings.unit_padding | times: 0.7 }}px;
+      min-width: {{ block.settings.unit_min_width | times: 0.8 }}px;
+    }
+
+    .ai-countdown-value-{{ ai_gen_id }} {
+      font-size: {{ block.settings.number_font_size | times: 0.8 }}px;
+    }
+
+    .ai-countdown-label-{{ ai_gen_id }} {
+      font-size: {{ block.settings.label_font_size | times: 0.85 }}px;
+    }
+
+    .ai-countdown-message-{{ ai_gen_id }} {
+      font-size: {{ block.settings.message_font_size | times: 0.9 }}px;
+    }
+
+    .ai-countdown-separator-{{ ai_gen_id }} {
+      font-size: {{ block.settings.separator_font_size | times: 0.8 }}px;
+    }
+  }
+{% endstyle %}
+
+<countdown-timer-{{ ai_gen_id }}
+  class="ai-countdown-wrapper-{{ ai_gen_id }}"
+  data-end-date="{{ block.settings.end_date }}"
+  data-end-time="{{ block.settings.end_time }}"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.message != blank and block.settings.message_position == 'column' %}
+    <div class="ai-countdown-message-{{ ai_gen_id }}">
+      {{ block.settings.message }}
+    </div>
+  {% endif %}
+
+  {% if block.settings.message != blank and block.settings.message_position == 'row-reverse' %}
+    <div class="ai-countdown-message-{{ ai_gen_id }}">
+      {{ block.settings.message }}
+    </div>
+  {% endif %}
+
+  <div class="ai-countdown-timer-{{ ai_gen_id }}">
+    {% if block.settings.show_seconds %}
+      <div class="ai-countdown-unit-{{ ai_gen_id }}" data-unit="seconds">
+        <span class="ai-countdown-value-{{ ai_gen_id }}" data-value="seconds">00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">{{ block.settings.label_seconds }}</span>
+      </div>
+    {% endif %}
+
+    {% if block.settings.show_separator and block.settings.show_seconds and block.settings.show_minutes %}
+      <span class="ai-countdown-separator-{{ ai_gen_id }}">{{ block.settings.separator_text }}</span>
+    {% endif %}
+
+    {% if block.settings.show_minutes %}
+      <div class="ai-countdown-unit-{{ ai_gen_id }}" data-unit="minutes">
+        <span class="ai-countdown-value-{{ ai_gen_id }}" data-value="minutes">00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">{{ block.settings.label_minutes }}</span>
+      </div>
+    {% endif %}
+
+    {% if block.settings.show_separator and block.settings.show_minutes and block.settings.show_hours %}
+      <span class="ai-countdown-separator-{{ ai_gen_id }}">{{ block.settings.separator_text }}</span>
+    {% endif %}
+
+    {% if block.settings.show_hours %}
+      <div class="ai-countdown-unit-{{ ai_gen_id }}" data-unit="hours">
+        <span class="ai-countdown-value-{{ ai_gen_id }}" data-value="hours">00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">{{ block.settings.label_hours }}</span>
+      </div>
+    {% endif %}
+
+    {% if block.settings.show_separator and block.settings.show_hours and block.settings.show_days %}
+      <span class="ai-countdown-separator-{{ ai_gen_id }}">{{ block.settings.separator_text }}</span>
+    {% endif %}
+
+    {% if block.settings.show_days %}
+      <div class="ai-countdown-unit-{{ ai_gen_id }}" data-unit="days">
+        <span class="ai-countdown-value-{{ ai_gen_id }}" data-value="days">00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">{{ block.settings.label_days }}</span>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if block.settings.message != blank and block.settings.message_position == 'row' %}
+    <div class="ai-countdown-message-{{ ai_gen_id }}">
+      {{ block.settings.message }}
+    </div>
+  {% endif %}
+
+  {% if block.settings.message != blank and block.settings.message_position == 'column-reverse' %}
+    <div class="ai-countdown-message-{{ ai_gen_id }}">
+      {{ block.settings.message }}
+    </div>
+  {% endif %}
+</countdown-timer-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CountdownTimer{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.endDate = this.dataset.endDate;
+        this.endTime = this.dataset.endTime;
+        this.interval = null;
+      }
+
+      connectedCallback() {
+        if (!this.endDate || !this.endTime) {
+          return;
+        }
+        this.startCountdown();
+      }
+
+      disconnectedCallback() {
+        if (this.interval) {
+          clearInterval(this.interval);
+        }
+      }
+
+      startCountdown() {
+        const targetDateTime = new Date(this.endDate + 'T' + this.endTime).getTime();
+
+        const updateTimer = () => {
+          const now = new Date().getTime();
+          const distance = targetDateTime - now;
+
+          if (distance < 0) {
+            if (this.interval) {
+              clearInterval(this.interval);
+            }
+            this.updateDisplay(0, 0, 0, 0);
+            return;
+          }
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          this.updateDisplay(days, hours, minutes, seconds);
+        };
+
+        updateTimer();
+        this.interval = setInterval(updateTimer, 1000);
+      }
+
+      updateDisplay(days, hours, minutes, seconds) {
+        const daysEl = this.querySelector('[data-value="days"]');
+        const hoursEl = this.querySelector('[data-value="hours"]');
+        const minutesEl = this.querySelector('[data-value="minutes"]');
+        const secondsEl = this.querySelector('[data-value="seconds"]');
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+    }
+
+    customElements.define('countdown-timer-{{ ai_gen_id }}', CountdownTimer{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Arabic countdown timer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Countdown settings"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "info": "Format: YYYY-MM-DD (e.g., 2025-12-31)",
+      "default": "2025-12-31"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "info": "Format: HH:MM:SS (e.g., 23:59:59)",
+      "default": "23:59:59"
+    },
+    {
+      "type": "header",
+      "content": "Display options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_days",
+      "label": "Show days",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Days label",
+      "default": "يوم"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hours",
+      "label": "Show hours",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours label",
+      "default": "ساعة"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_minutes",
+      "label": "Show minutes",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_minutes",
+      "label": "Minutes label",
+      "default": "دقيقة"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seconds",
+      "label": "Show seconds",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_seconds",
+      "label": "Seconds label",
+      "default": "ثانية"
+    },
+    {
+      "type": "header",
+      "content": "Separator"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator",
+      "label": "Show separator",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "separator_text",
+      "label": "Separator text",
+      "default": ":"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "separator_font_size",
+      "min": 12,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Font size",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "separator_font_weight",
+      "label": "Font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "separator_padding",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Custom message"
+    },
+    {
+      "type": "richtext",
+      "id": "message",
+      "label": "Message",
+      "default": "<p>العرض ينتهي قريباً!</p>"
+    },
+    {
+      "type": "select",
+      "id": "message_position",
+      "label": "Message position",
+      "options": [
+        { "value": "column", "label": "Top" },
+        { "value": "column-reverse", "label": "Bottom" },
+        { "value": "row-reverse", "label": "Right" },
+        { "value": "row", "label": "Left" }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "color",
+      "id": "message_color",
+      "label": "Message color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "message_font_size",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Message font size",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "message_font_weight",
+      "label": "Message font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "message_spacing",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Message spacing",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Container style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "range",
+      "id": "container_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "container_margin",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Timer units style"
+    },
+    {
+      "type": "range",
+      "id": "units_gap",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap between units",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "unit_background",
+      "label": "Unit background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "unit_padding",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Unit padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "unit_min_width",
+      "min": 40,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Unit minimum width",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "unit_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Unit border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "unit_border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Unit border width",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "unit_border_color",
+      "label": "Unit border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "header",
+      "content": "Numbers style"
+    },
+    {
+      "type": "font_picker",
+      "id": "number_font",
+      "label": "Number font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "color",
+      "id": "number_color",
+      "label": "Number color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "number_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Number font size",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "number_font_weight",
+      "label": "Number font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "header",
+      "content": "Labels style"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "label_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Label font size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "label_font_weight",
+      "label": "Label font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "label_spacing",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Label spacing",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Arabic countdown timer"
+    }
+  ]
+}
+{% endschema %}

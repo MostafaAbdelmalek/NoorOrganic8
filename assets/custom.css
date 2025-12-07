@@ -1,0 +1,186 @@
+.gb_main_container.gb_circle #btnIframe {
+    bottom: 65px !important;;
+}
+span.product-price--original.pps,span.sticky-add-to-cart__price-original.text-weight--bold,.cart-item__price strong,.cart__total.cart__details--row strong,.cart-item__price span,.cart-item__total.text-align--right strong,span.product-price--original.pps,del.product-price--compare span,.cart-item__total.text-align--right del {
+    font-size: 0 !important;
+}
+body.template-index button.backbutton {
+    display: none;
+}
+div:has(div div [aria-label="Go to whatsapp"]) {
+    bottom: 66px !important;
+    right: 16px !important;
+  left:unset !important;
+}
+    span.product-price--original.pps span,span.sticky-add-to-cart__price-original.text-weight--bold span,.cart-item__price strong span,.cart__total.cart__details--row strong span,.cart-item__price span>span,.cart-item__total.text-align--right strong span,span.product-price--original.pps span,del.product-price--compare span span,.cart-item__total.text-align--right del span{
+    font-size: 14px !important;;
+}
+.product-price {
+    direction: ltr;
+}
+  span.product-price--saving.pps,.product-item__quick-buy .product-price span.product-price--original.pps{
+    display:none !important;;
+  }
+.announcement-bar {
+    grid-template-columns: 100% !important; 
+}
+announcement-bar#announcement-sections--18606370357478__announcement .container--large {
+  max-width:100%;
+  padding:0;
+}
+.announcement-bar__content .scrolling-text {
+    color: #ffffff !important; 
+    font-weight: 500;
+}
+/* .template-index main-header#site-header {
+    margin-top: 49px;
+} */
+.template-index #main.main-content {
+    margin-top: 0px !important; 
+}
+div#shopify-section-template--18606369571046__image_KRR7DH .container--fullwidth.container--vertical-space {
+    margin-top: 0;
+}
+.product-item__image-figure {
+    border-radius: 20px !important;
+}
+.product-form .button {
+    padding: 10px 0px;
+    border-color: #ffffff;
+}
+.product-form .button span.button__text {
+    font-size: 0;
+}
+.product-form .button span.button__text:after {
+    content: " إضافة الى العربة ";
+    font-size: 13px;
+}
+.container--large.gutter-top--xlarge.gutter-bottom--xlarge.footer-top {
+    background: #48675f;
+    padding-bottom: 20px;
+    font-weight: 600;
+    color: #fff !important;
+}
+.main-footer a{
+      font-weight: 600;
+    color: #fff !important;
+  border-bottom:0;
+}
+  h3.footer-item__title.text-font--primary.text-size--regular.text-weight--bold {
+    font-size: 16px;
+}
+
+scrolling-text#element-template--18606369571046__marquee_aEWcJz {
+  height: 3.1rem;
+}
+body {
+  background-image: url(https://cdn.shopify.com/s/files/1/0725/0300/1318/files/bac.jpg);
+  background-position: center;
+  background-size: contain;
+  background-repeat: repeat;
+}
+.main-footer a:hover {
+  color: #d8d8d8 !important;
+}
+.main-footer a {
+  color: #fff;
+}
+.product-form .button {
+    background: #46675f;
+    color: #fff;
+}
+span.star-rating__caption.text-size--small.palm-hide {
+  display: none;
+}
+.star-rating {
+  display: flex;
+  justify-content: center;
+}
+.product-item {
+  background: #fff;
+  border-radius: 20px;
+}
+.product-price,
+a.product-item__title {
+  text-align: center;
+}
+.product-price {
+  font-size: 14px;
+  font-weight: 600;
+}
+a.product-item__title {
+  height: 25px;
+  overflow: hidden;
+}
+.breadcrumb-main {
+  padding-top: 35px;
+}
+.social-icons svg path {
+  fill: #fff !important;
+}
+.footer-item__image-heading {
+    filter: brightness(0.5) invert(1);
+}
+.baDropdownStyle.top_right {
+    top: 120px !important;
+
+}
+@media only screen and (min-width: 1100px) {
+  div#footer-block-image_kWNMjk {
+    position: absolute;
+    left: 80px;
+    width: 200px;
+    bottom: 0px;
+  }
+  div#footer-block-text_h4VVnk {
+    margin-bottom: 45px;
+}
+}
+
+@media only screen and (max-width: 600px) {
+  button.backbutton {
+    left: 10px !important;
+    top: 100px !important;
+}
+  .pick_currency {
+    top: 100px !important;
+    right: 10px !important;
+}
+ body#noororganicq8-com .baDropdownStyle.mobile_top_right:not(.hideOnMobile) {
+    top: 110px !important;
+}
+  a.product-item__title {
+    height: 40px;
+    overflow: hidden;
+  }
+  .header-container.header-container--top .area--search.icon-button img,
+  .header-container.header-container--top .area--cart img,
+  .header-container.header-container--top .mobile-menu-button img {
+    height: 22px;
+    width: 22px;
+  }
+    .element--hide-on-desk {
+    background: #e6cdd3;
+    padding-top: 70px;
+}
+.main-footer {
+    background-repeat: repeat-x !important;;
+    background-size: contain !important;;
+    padding-top: 45px !important;;
+}
+  .buckscc-floating-box .hxoSelectTheme.mobile_top_right {
+    bottom: unset!important;
+    left: unset!important;
+    right: 20px!important;
+    top: 110px!important;
+}
+}
+
+
+#كريم-ريتينول-للوجه-طبيعي-لبشرة-صحية-لامعة .product-gallery__thumbnails .product-gallery__thumbnails-holder .thumbnail:nth-child(3),
+#كريم-ريتينول-للوجه-طبيعي-لبشرة-صحية-لامعة .product-gallery__thumbnails .product-gallery__thumbnails-holder .thumbnail:nth-child(4) 
+{display: none;}
+
+#FeaturedMedia-template--19270971916518__main-36686887485670, #FeaturedMedia-template--19270971916518__main-36686887518438 {display:none;}
+
+#shopify-section-template--19270971556070__image_RPpjeA, #shopify-section-template--19270971556070__image_kBATjF, #shopify-section-template--19270971556070__image_FDRztw {display:none;}
